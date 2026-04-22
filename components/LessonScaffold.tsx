@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Link } from "expo-router";
 import { ReactNode } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 const tabs = [
   { key: "home", label: "Home", href: "/lesson/home" },
@@ -28,18 +28,18 @@ export function LessonHeader({ active }: { active: "home" | "grades" | "notes" |
       </View>
       <Text style={styles.series}>Arts & Science series :</Text>
       <Text style={styles.lesson}>Lesson 1</Text>
-      <View style={styles.tabRow}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabRow}>
         {tabs.map((tab) => {
           const activeTab = active === tab.key;
           return (
             <Link key={tab.key} href={tab.href} asChild>
-              <Pressable>
+              <Pressable style={[styles.tabPill, activeTab && styles.tabPillActive]} hitSlop={6}>
                 <Text style={[styles.tab, activeTab && styles.tabActive]}>{tab.label}</Text>
               </Pressable>
             </Link>
           );
         })}
-      </View>
+      </ScrollView>
       <Text style={styles.moduleLabel}>Module</Text>
       <View style={styles.moduleRow}>
         {[1, 2, 3, 4].map((num, idx) => (
@@ -76,8 +76,20 @@ const styles = StyleSheet.create({
   site: { fontSize: 20, color: "#F0A500", marginLeft: 4 },
   series: { fontSize: 22, fontWeight: "800", color: "#333", marginTop: 10 },
   lesson: { fontSize: 40, fontWeight: "800", color: "#333", marginTop: 4, marginBottom: 6 },
-  tabRow: { flexDirection: "row", gap: 14, marginBottom: 6 },
-  tab: { fontSize: 17, color: "#3D3D3D", fontWeight: "500" },
+  tabRow: { flexDirection: "row", gap: 10, marginBottom: 8, paddingRight: 8 },
+  tabPill: {
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: "#B5C6D7",
+    backgroundColor: "#E8EEF4",
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+  },
+  tabPillActive: {
+    borderColor: "#0E4F8D",
+    backgroundColor: "#D5E5F5",
+  },
+  tab: { fontSize: 16, color: "#3D3D3D", fontWeight: "600" },
   tabActive: { color: "#0E4F8D", fontWeight: "700" },
   moduleLabel: { color: "#0E4F8D", fontSize: 17, fontWeight: "700", marginBottom: 4 },
   moduleRow: {
